@@ -4,23 +4,23 @@
 flowchart TD
     subgraph COSE TTC signer
         A(doc)
-        B(h)
+        B(messageImprint)
         H([hash])
         D(nonce)
-        S([sign1])
-        K[/sk_cose/]
+        S([Sign1])
+        K{{SK_cose}}
         s(signature)
         subgraph phdr
             T(TST)
-            ...
+            .(...)
         end
         subgraph uhdr
             ...
         end
     end
     subgraph TSA
-        t((t))
-        k[/sk_tsa/]
+        t(((clock)))
+        k{{SK_tsa}}
         ts([timestamp])
     end
 
@@ -35,10 +35,10 @@ flowchart TD
     phdr-->S
     B-->S
     S-->s
-    s-->COSE-TTC
-    phdr-->COSE-TTC
-    uhdr-->COSE-TTC
-    B-->COSE-TTC
+    s-->|signature|COSE-TTC
+    phdr-->|phdr|COSE-TTC
+    uhdr-->|uhdr|COSE-TTC
+    A-->|payload|COSE-TTC
 ```
 
 # COSE CCT
@@ -51,7 +51,7 @@ flowchart TD
         B(messageImprint)
         H([hash])
         S([Sign1])
-        K[/sk_cose/]
+        K{{SK_cose}}
         s(signature)
         subgraph phdr
             ...
@@ -62,8 +62,8 @@ flowchart TD
         end
     end
     subgraph TSA
-        t((t))
-        k[/sk_tsa/]
+        t(((clock)))
+        k{{SK_tsa}}
         ts([timestamp])
     end
 
