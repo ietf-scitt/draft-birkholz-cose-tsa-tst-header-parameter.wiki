@@ -41,7 +41,7 @@ flowchart TD
     A-->|payload|COSE-TTC
 ```
 
-# COSE CCT
+# COSE CTT
 
 ```mermaid
 flowchart TD
