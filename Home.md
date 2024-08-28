@@ -5,23 +5,31 @@ flowchart TD
     subgraph COSE TTC signer
         A(doc)
         B(h)
-        H[hash]
+        H([hash])
         D(nonce)
-        T(TST)
-        S(sign)
-        K((sk_cose))
+        S([sign])
+        K[/sk_cose/]
+        s(signature)
+        subgraph phdr
+            T(TST)
+            ...
+        end
     end
-    A-->H
-    H -->B
     subgraph TSA
         t((t))
-        k((sk_tsa))
+        k[/sk_tsa/]
     end
+    
+    A-->H
+    H -->B
     D-->TSA
     B-->TSA
     TSA-->T
     K-->S
-    T-->S
+    phdr-->S
     B-->S
-    S-->COSE-TTC
+    S-->s
+    s-->COSE-TTC
+    phdr-->COSE-TTC
+    B-->COSE-TTC
 ```
