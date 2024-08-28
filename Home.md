@@ -40,3 +40,51 @@ flowchart TD
     uhdr-->COSE-TTC
     B-->COSE-TTC
 ```
+
+# COSE CCT
+
+```mermaid
+flowchart TD
+    subgraph COSE CTT signer
+        D(nonce)
+        A(doc)
+        B(messageImprint)
+        H([hash])
+        S([Sign1])
+        K[/sk_cose/]
+        s(signature)
+        subgraph phdr
+            ...
+        end
+        subgraph uhdr
+            TST(TST)
+            other(...)
+        end
+    end
+    subgraph TSA
+        t((t))
+        k[/sk_tsa/]
+        ts([timestamp])
+    end
+
+    A-->S    
+    phdr-->S
+    K-->S
+
+    S-->s
+
+    s-->H
+    H-->B
+
+    B-->ts
+    D-->ts
+    t-->ts
+    k-->ts
+    
+    ts-->TST
+
+    A-->|payload|COSE-CTT
+    s-->|signature|COSE-CTT
+    phdr-->|phdr|COSE-CTT
+    uhdr-->|uhdr|COSE-CTT
+```
