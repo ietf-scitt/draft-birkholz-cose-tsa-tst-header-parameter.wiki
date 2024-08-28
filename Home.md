@@ -33,7 +33,7 @@ flowchart TD
     ts-->T
     K-->S
     phdr-->S
-    B-->S
+    A-->S
     S-->s
     s-->|signature|COSE-TTC
     phdr-->|phdr|COSE-TTC
