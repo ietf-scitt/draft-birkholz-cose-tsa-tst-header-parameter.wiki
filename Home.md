@@ -7,7 +7,7 @@ flowchart TD
         B(h)
         H([hash])
         D(nonce)
-        S([sign])
+        S([sign1])
         K[/sk_cose/]
         s(signature)
         subgraph phdr
