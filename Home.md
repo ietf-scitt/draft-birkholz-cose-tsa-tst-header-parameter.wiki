@@ -3,7 +3,7 @@
 ```mermaid
 flowchart TD
     subgraph COSE TTC signer
-        A(doc)
+        A(datum)
         B(messageImprint)
         H([hash])
         D(nonce)
@@ -47,7 +47,7 @@ flowchart TD
 flowchart TD
     subgraph COSE CTT signer
         D(nonce)
-        A(doc)
+        A(datum)
         B(messageImprint)
         H([hash])
         S([Sign1])
